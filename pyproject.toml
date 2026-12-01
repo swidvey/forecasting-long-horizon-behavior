@@ -26,6 +26,15 @@ dev = [
     # the hash-pinned lockfile (compiled on Linux) also installs on Windows.
     "colorama>=0.4",
 ]
+# Exploration-only extras (EDA notebooks). Never required by src/ or CI.
+eda = [
+    "jupyterlab>=4.2",
+    "pandas>=2.2",
+    "matplotlib>=3.9",
+    "requests>=2.32",
+    "statsmodels>=0.14",
+    "pyarrow>=16",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

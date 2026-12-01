@@ -28,6 +28,10 @@ dist/
 pipelines/compiled/
 *.pipeline.yaml
 
+# EDA: raw fetched data is re-runnable, never committed
+EDA/data/
+.ipynb_checkpoints/
+
 # OS / editor noise
 .DS_Store
 Thumbs.db
