@@ -5,8 +5,9 @@ and is validated here with pydantic before any code consumes it. No magic
 constants in code.
 """
 
+from datetime import date
 from pathlib import Path
-from typing import Self
+from typing import Literal, Self
 
 import yaml
 from pydantic import BaseModel, Field, model_validator
@@ -76,3 +77,60 @@ def load_horizons(path: Path | None = None) -> HorizonsConfig:
     with resolved.open(encoding="utf-8") as fh:
         raw = yaml.safe_load(fh)
     return HorizonsConfig.model_validate(raw)
+
+
+# ---------------------------------------------------------------------------
+# Series universe (configs/series_universe.yaml)
+# ---------------------------------------------------------------------------
+
+Segment = Literal["evergreen", "seasonal", "news", "entertainment", "long-tail"]
+
+
+class SeriesEntry(BaseModel):
+    """One member of the frozen forecasting universe."""
+
+    article: str = Field(min_length=1)
+    segment: Segment
+    # True = membership confirmed but profiling fetch failed transiently;
+    # backfill must verify data exists (see configs/series_universe.yaml header).
+    pending_refetch: bool = False
+
+
+class SeriesUniverse(BaseModel):
+    """The frozen article universe.
+
+    Freeze contract: a frozen universe never removes or swaps members --
+    live results stay honest. Version bumps may only ADD series.
+    """
+
+    version: int = Field(ge=1)
+    frozen: bool
+    selected_on: date
+    project: str
+    agent: str
+    criteria: dict[str, object] = Field(default_factory=dict)
+    series: list[SeriesEntry] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _articles_unique(self) -> Self:
+        seen: set[str] = set()
+        dupes: set[str] = set()
+        for s in self.series:
+            (dupes if s.article in seen else seen).add(s.article)
+        if dupes:
+            raise ValueError(f"duplicate articles in universe: {sorted(dupes)}")
+        return self
+
+    def by_segment(self) -> dict[str, list[SeriesEntry]]:
+        out: dict[str, list[SeriesEntry]] = {}
+        for s in self.series:
+            out.setdefault(s.segment, []).append(s)
+        return out
+
+
+def load_universe(path: Path | None = None) -> SeriesUniverse:
+    """Load and validate the series universe from YAML."""
+    resolved = path if path is not None else DEFAULT_CONFIG_DIR / "series_universe.yaml"
+    with resolved.open(encoding="utf-8") as fh:
+        raw = yaml.safe_load(fh)
+    return SeriesUniverse.model_validate(raw)

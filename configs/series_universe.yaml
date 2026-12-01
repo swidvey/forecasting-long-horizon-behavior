@@ -1,0 +1,183 @@
+# Series universe v1 -- FROZEN 2026-12-01.
+# Selected in EDA/01-04 (fetch window 2022-07-01..2026-06-30, en.wikipedia, agent=user).
+# Freeze rules: members are never removed or swapped for forecasting badly -- that is
+# the point. v2 expansion toward the 300-500 target (before Phase 3) may ADD series
+# only; additions start their own ledger history. Cold-start intake (Phase 5) is the
+# separate, rule-based admission path.
+#
+# pending_refetch: candidate hit transient API failures in the July profiling fetch;
+# membership is confirmed (criteria-exempt) pending backfill verification.
+version: 1
+frozen: true
+selected_on: 2026-12-01
+project: en.wikipedia
+agent: user
+criteria:
+  min_history_days: 730
+  min_median_views: 50        # non-long-tail segments
+  long_tail_median_band: [1, 1000]
+series:
+  - {article: Adele, segment: entertainment}
+  - {article: Ariana_Grande, segment: entertainment}
+  - {article: Avengers:_Endgame, segment: entertainment}
+  - {article: BTS, segment: entertainment}
+  - {article: Bad_Bunny, segment: entertainment}
+  - {article: Barbie_(film), segment: entertainment}
+  - {article: Beyoncé, segment: entertainment}
+  - {article: Billie_Eilish, segment: entertainment}
+  - {article: Blackpink, segment: entertainment}
+  - {article: Breaking_Bad, segment: entertainment}
+  - {article: Chappell_Roan, segment: entertainment}
+  - {article: Drake_(musician), segment: entertainment}
+  - {article: Dua_Lipa, segment: entertainment}
+  - {article: Ed_Sheeran, segment: entertainment}
+  - {article: Fortnite, segment: entertainment}
+  - {article: Friends, segment: entertainment}
+  - {article: Game_of_Thrones, segment: entertainment}
+  - {article: Grand_Theft_Auto_VI, segment: entertainment}
+  - {article: Harry_Styles, segment: entertainment}
+  - {article: House_of_the_Dragon, segment: entertainment}
+  - {article: Kendrick_Lamar, segment: entertainment}
+  - {article: Lady_Gaga, segment: entertainment}
+  - {article: Minecraft, segment: entertainment}
+  - {article: Olivia_Rodrigo, segment: entertainment}
+  - {article: Oppenheimer_(film), segment: entertainment, pending_refetch: true}
+  - {article: Sabrina_Carpenter, segment: entertainment}
+  - {article: Spider-Man:_No_Way_Home, segment: entertainment}
+  - {article: Squid_Game, segment: entertainment}
+  - {article: Stranger_Things, segment: entertainment}
+  - {article: Taylor_Swift, segment: entertainment}
+  - {article: The_Last_of_Us_(TV_series), segment: entertainment}
+  - {article: The_Mandalorian, segment: entertainment}
+  - {article: The_Office_(American_TV_series), segment: entertainment}
+  - {article: The_Weeknd, segment: entertainment}
+  - {article: Wednesday_(TV_series), segment: entertainment}
+  - {article: Albert_Einstein, segment: evergreen}
+  - {article: Artificial_intelligence, segment: evergreen}
+  - {article: Bitcoin, segment: evergreen}
+  - {article: Blockchain, segment: evergreen}
+  - {article: Climate_change, segment: evergreen, pending_refetch: true}
+  - {article: Compound_interest, segment: evergreen}
+  - {article: Constitution_of_the_United_States, segment: evergreen}
+  - {article: DNA, segment: evergreen}
+  - {article: Economics, segment: evergreen}
+  - {article: Evolution, segment: evergreen}
+  - {article: French_Revolution, segment: evergreen}
+  - {article: Gravity, segment: evergreen}
+  - {article: Great_Wall_of_China, segment: evergreen}
+  - {article: HTTP, segment: evergreen}
+  - {article: Industrial_Revolution, segment: evergreen}
+  - {article: JavaScript, segment: evergreen}
+  - {article: Leonardo_da_Vinci, segment: evergreen, pending_refetch: true}
+  - {article: Linux, segment: evergreen}
+  - {article: Machine_learning, segment: evergreen}
+  - {article: Mathematics, segment: evergreen}
+  - {article: Normal_distribution, segment: evergreen}
+  - {article: Periodic_table, segment: evergreen}
+  - {article: Philosophy, segment: evergreen, pending_refetch: true}
+  - {article: Photosynthesis, segment: evergreen}
+  - {article: Psychology, segment: evergreen}
+  - {article: Pythagorean_theorem, segment: evergreen}
+  - {article: Python_(programming_language), segment: evergreen}
+  - {article: Quantum_mechanics, segment: evergreen}
+  - {article: Roman_Empire, segment: evergreen}
+  - {article: SQL, segment: evergreen}
+  - {article: Solar_System, segment: evergreen}
+  - {article: Standard_deviation, segment: evergreen}
+  - {article: Statistics, segment: evergreen}
+  - {article: William_Shakespeare, segment: evergreen}
+  - {article: World_War_II, segment: evergreen}
+  - {article: Autocorrelation, segment: long-tail}
+  - {article: Bloom_filter, segment: long-tail}
+  - {article: Bonsai, segment: long-tail}
+  - {article: Box–Jenkins_method, segment: long-tail}
+  - {article: Copula_(statistics), segment: long-tail}
+  - {article: Dynamic_time_warping, segment: long-tail}
+  - {article: Exponential_smoothing, segment: long-tail}
+  - {article: Geocaching, segment: long-tail}
+  - {article: Gibbs_sampling, segment: long-tail}
+  - {article: Granger_causality, segment: long-tail}
+  - {article: Gumbel_distribution, segment: long-tail}
+  - {article: Homoscedasticity_and_heteroscedasticity, segment: long-tail}
+  - {article: Hurdy-gurdy, segment: long-tail}
+  - {article: Hurst_exponent, segment: long-tail}
+  - {article: Ljung–Box_test, segment: long-tail}
+  - {article: Lock_picking, segment: long-tail}
+  - {article: Markov_chain_Monte_Carlo, segment: long-tail}
+  - {article: Marquetry, segment: long-tail}
+  - {article: Poisson_point_process, segment: long-tail}
+  - {article: Radix_sort, segment: long-tail}
+  - {article: Saiga_antelope, segment: long-tail}
+  - {article: Simulated_annealing, segment: long-tail}
+  - {article: Skip_list, segment: long-tail}
+  - {article: Weibull_distribution, segment: long-tail}
+  - {article: Alexandria_Ocasio-Cortez, segment: news}
+  - {article: Barack_Obama, segment: news}
+  - {article: Benjamin_Netanyahu, segment: news}
+  - {article: Bill_Gates, segment: news}
+  - {article: Donald_Trump, segment: news}
+  - {article: Elon_Musk, segment: news}
+  - {article: Emmanuel_Macron, segment: news}
+  - {article: European_Union, segment: news}
+  - {article: Federal_Reserve, segment: news}
+  - {article: Gavin_Newsom, segment: news}
+  - {article: Greta_Thunberg, segment: news}
+  - {article: International_Monetary_Fund, segment: news}
+  - {article: JD_Vance, segment: news}
+  - {article: Jeff_Bezos, segment: news}
+  - {article: Jerome_Powell, segment: news}
+  - {article: Joe_Biden, segment: news}
+  - {article: Justin_Trudeau, segment: news}
+  - {article: Kamala_Harris, segment: news}
+  - {article: Keir_Starmer, segment: news}
+  - {article: Kim_Jong_Un, segment: news}
+  - {article: Mark_Zuckerberg, segment: news}
+  - {article: Mitch_McConnell, segment: news}
+  - {article: NATO, segment: news}
+  - {article: Nancy_Pelosi, segment: news}
+  - {article: Narendra_Modi, segment: news}
+  - {article: Pete_Buttigieg, segment: news}
+  - {article: Ron_DeSantis, segment: news}
+  - {article: Sam_Altman, segment: news, pending_refetch: true}
+  - {article: Supreme_Court_of_the_United_States, segment: news}
+  - {article: United_Nations, segment: news}
+  - {article: United_States_Congress, segment: news}
+  - {article: Vladimir_Putin, segment: news}
+  - {article: Volodymyr_Zelenskyy, segment: news}
+  - {article: World_Health_Organization, segment: news}
+  - {article: Xi_Jinping, segment: news}
+  - {article: Academy_Awards, segment: seasonal}
+  - {article: April_Fools'_Day, segment: seasonal}
+  - {article: Black_Friday_(shopping), segment: seasonal}
+  - {article: Boston_Marathon, segment: seasonal}
+  - {article: Chinese_New_Year, segment: seasonal}
+  - {article: Christmas, segment: seasonal}
+  - {article: Cyber_Monday, segment: seasonal}
+  - {article: Daylight_saving_time, segment: seasonal}
+  - {article: Diwali, segment: seasonal}
+  - {article: Easter, segment: seasonal}
+  - {article: Eurovision_Song_Contest, segment: seasonal}
+  - {article: Father's_Day, segment: seasonal}
+  - {article: Groundhog_Day, segment: seasonal}
+  - {article: Halloween, segment: seasonal}
+  - {article: Hanukkah, segment: seasonal, pending_refetch: true}
+  - {article: Independence_Day_(United_States), segment: seasonal}
+  - {article: Kentucky_Derby, segment: seasonal}
+  - {article: Labor_Day, segment: seasonal}
+  - {article: Leap_year, segment: seasonal}
+  - {article: Masters_Tournament, segment: seasonal}
+  - {article: Memorial_Day, segment: seasonal}
+  - {article: Met_Gala, segment: seasonal}
+  - {article: Mother's_Day, segment: seasonal}
+  - {article: NBA_Finals, segment: seasonal}
+  - {article: New_Year's_Eve, segment: seasonal}
+  - {article: Oktoberfest, segment: seasonal}
+  - {article: Ramadan, segment: seasonal}
+  - {article: Stanley_Cup, segment: seasonal, pending_refetch: true}
+  - {article: Super_Bowl, segment: seasonal, pending_refetch: true}
+  - {article: Tax_Day, segment: seasonal}
+  - {article: Thanksgiving, segment: seasonal}
+  - {article: Tour_de_France, segment: seasonal}
+  - {article: Valentine's_Day, segment: seasonal}
+  - {article: Wimbledon_Championships, segment: seasonal}
+  - {article: World_Series, segment: seasonal}
